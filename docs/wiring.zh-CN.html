@@ -1,0 +1,800 @@
+<title>小壳鱼缸接线图</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+  /* 方案：暖纸底 / 深海夜；衬线标题 + 无衬线正文 + 等宽引脚；单栏文档，接线总览图领读 */
+  :root {
+    color-scheme: light;
+    --bg: #f4f2ec;
+    --surface: #fbfaf6;
+    --surface-2: #ece9df;
+    --ink: #16282e;
+    --muted: #5d7076;
+    --line: #d8d4c8;
+    --accent: #0d6d63;
+    --spi: #0d6d63;
+    --key: #a65318;
+    --audio: #ad3646;
+    --i2c: #47763a;
+    --code-bg: #14262c;
+    --code-fg: #e6f0ee;
+    --font-display: "Noto Serif SC", "Songti SC", "Source Han Serif SC", serif;
+    --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --bg: #0a1519;
+      --surface: #0f1e23;
+      --surface-2: #14282e;
+      --ink: #e4eeec;
+      --muted: #95aaae;
+      --line: #233a41;
+      --accent: #57cfc1;
+      --spi: #57cfc1;
+      --key: #eda45f;
+      --audio: #ff8b96;
+      --i2c: #9bd47f;
+      --code-bg: #061014;
+      --code-fg: #d8ece8;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0a1519;
+    --surface: #0f1e23;
+    --surface-2: #14282e;
+    --ink: #e4eeec;
+    --muted: #95aaae;
+    --line: #233a41;
+    --accent: #57cfc1;
+    --spi: #57cfc1;
+    --key: #eda45f;
+    --audio: #ff8b96;
+    --i2c: #9bd47f;
+    --code-bg: #061014;
+    --code-fg: #d8ece8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1040px; margin: 0 auto; }
+
+  h1, h2, h3, h4 { margin: 0; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .hero { padding-block: 64px 8px; }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+    flex: none;
+  }
+
+  h1 {
+    margin-top: 14px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.14;
+    letter-spacing: 0.02em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin: 18px 0 0;
+    max-width: 64ch;
+    font-size: 17px;
+    color: var(--muted);
+  }
+
+  .lead strong { color: var(--ink); font-weight: 500; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+
+  .chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 6px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 12.5px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .chip b {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .chip code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 22px;
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .rule-item dt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .rule-item dd { margin: 6px 0 0; font-size: 14.5px; }
+  .rule-item dd span { color: var(--muted); }
+
+  .figure-panel {
+    margin-top: 38px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  .diagram-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+
+  .diagram-scroll svg {
+    display: block;
+    width: 100%;
+    min-width: 800px;
+    height: auto;
+  }
+
+  figcaption { margin-top: 14px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .diagram-scroll svg text { fill: var(--ink); font-family: var(--font-body); }
+  .diagram-scroll svg .mono { font-family: var(--font-mono); }
+  .diagram-scroll svg .muted { fill: var(--muted); }
+
+  .wire { fill: none; stroke-width: 2.4; stroke-linecap: round; }
+  .wire.dashed { stroke-dasharray: 5 6; }
+  .wire.spi { stroke: var(--spi); }
+  .wire.key { stroke: var(--key); }
+  .wire.audio { stroke: var(--audio); }
+  .wire.i2c { stroke: var(--i2c); }
+
+  .dot { stroke: none; }
+  .dot.spi { fill: var(--spi); }
+  .dot.key { fill: var(--key); }
+  .dot.audio { fill: var(--audio); }
+  .dot.i2c { fill: var(--i2c); }
+
+  .box { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.2; }
+  .box.disabled { fill: none; stroke: var(--line); stroke-dasharray: 6 6; }
+  .tag { fill: var(--surface); stroke: var(--line); stroke-width: 1; }
+  .rule-line { stroke: var(--line); stroke-width: 1; }
+
+  .section { margin-top: 58px; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .section-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .intro { margin: 10px 0 0; max-width: 68ch; color: var(--muted); font-size: 15px; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 18px;
+    margin-top: 22px;
+    align-items: start;
+  }
+
+  .card {
+    --bus: var(--accent);
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--bus);
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+  }
+
+  .card.bus-spi { --bus: var(--spi); }
+  .card.bus-key { --bus: var(--key); }
+  .card.bus-audio { --bus: var(--audio); }
+  .card.bus-i2c { --bus: var(--i2c); }
+
+  .card-head { display: flex; align-items: center; gap: 9px; }
+
+  .card-head .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bus);
+    flex: none;
+  }
+
+  .card-head h3 { font-size: 16.5px; font-weight: 700; line-height: 1.4; }
+
+  .card-head .tag {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 2px 6px;
+    white-space: nowrap;
+  }
+
+  .card p.note {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .card p.note b { color: var(--ink); font-weight: 500; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
+
+  th {
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  td { padding: 7px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td:last-child { text-align: right; }
+
+  .pin {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: var(--surface-2);
+    border-radius: 5px;
+    padding: 1px 5px;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  .panel {
+    margin-top: 18px;
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+
+  .panel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 24px;
+  }
+
+  .panel-grid > * { min-width: 0; }
+
+  .panel-grid h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+
+  .panel-grid p, .panel-grid li {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .panel-grid ul { margin: 0; padding-left: 18px; }
+
+  .panel-grid code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink);
+    background: var(--surface-2);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 18px;
+    margin-top: 22px;
+    align-items: start;
+  }
+
+  .tool-grid > * { min-width: 0; }
+
+  .check { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+
+  .check label {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    cursor: pointer;
+    line-height: 1.55;
+  }
+
+  .check input {
+    margin-top: 4px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    flex: none;
+  }
+
+  .check label:has(input:checked) span {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--line);
+  }
+
+  .cmd-block + .cmd-block { margin-top: 16px; }
+
+  .cmd-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .cmd-head h4 { margin: 0; font-size: 13.5px; font-weight: 600; }
+  .cmd-head p { margin: 0; font-size: 12px; color: var(--muted); }
+
+  .copy-btn {
+    margin-left: auto;
+    background: var(--surface-2);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-family: var(--font-body);
+    cursor: pointer;
+  }
+
+  .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  pre.cmd {
+    margin: 0;
+    padding: 14px 16px;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border-radius: 10px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+
+  .foot {
+    margin-top: 64px;
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    padding-bottom: 40px;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .foot code { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink); overflow-wrap: anywhere; }
+
+  @media (max-width: 560px) {
+    .hero { padding-block: 40px 4px; }
+    .section { margin-top: 44px; }
+    .card { padding: 16px; }
+    .figure-panel { padding: 10px; }
+    .panel { padding: 18px; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">小壳 240×240 四键方屏 · 小智 LCD 面包板接线</div>
+    <h1>小壳鱼缸接线图</h1>
+    <p class="lead">
+      显示屏、麦克风和功放已改为小智 AI LCD 面包板的接法：屏幕 SPI 换到 GPIO21/47/45/40/41，背光由 GPIO42 控制；麦克风走 GPIO5/4/6，功放走 GPIO15/16/7。<strong>两条独立 I²S 总线，不再共用时钟。</strong>
+    </p>
+    <div class="chips">
+      <span class="chip"><b>板型</b><code>bread-compact-wifi-s3cam-st7789-240x240-4key</code></span>
+      <span class="chip"><b>接线</b>小智 AI LCD 面包板</span>
+      <span class="chip"><b>音频</b>双 I²S（Simplex）</span>
+      <span class="chip"><b>屏幕</b>240×240 ST7789</span>
+    </div>
+
+    <dl class="rules">
+      <div class="rule-item">
+        <dt>断开电源</dt>
+        <dd>全程断电接线，<span>确认无误再上电。</span></dd>
+      </div>
+      <div class="rule-item">
+        <dt>3V3 / 5V</dt>
+        <dd>屏幕和麦克风接 3V3，<span>功放 VIN 接 5V 或 3V3。</span></dd>
+      </div>
+      <div class="rule-item">
+        <dt>GND 共地</dt>
+        <dd>所有模块的地线<span>连在一起。</span></dd>
+      </div>
+    </dl>
+  </header>
+
+  <figure class="figure-panel">
+    <div class="diagram-scroll">
+      <svg viewBox="0 0 1040 700" role="img" aria-label="ESP32-S3-CAM 开发板居中，上方接 ST7789 屏幕，左侧接三个按键，右侧接 INMP441 麦克风和 MAX98357A 功放；摄像头、TF 卡与 I2C 传感器停用">
+        <!-- 开发板 -->
+        <rect class="box" x="390" y="225" width="260" height="330" rx="18"/>
+        <text x="520" y="262" text-anchor="middle" font-size="15" font-weight="700">ESP32-S3-CAM</text>
+        <text class="mono muted" x="520" y="284" text-anchor="middle" font-size="11">GOOUUU · N16R8</text>
+        <line class="rule-line" x1="412" y1="300" x2="628" y2="300"/>
+        <rect class="tag" x="410" y="318" width="220" height="34" rx="8"/>
+        <text x="520" y="340" text-anchor="middle" font-size="11.5">I²S：麦克风 + 功放（双总线）</text>
+        <rect class="tag" x="410" y="362" width="220" height="34" rx="8"/>
+        <text x="520" y="384" text-anchor="middle" font-size="11.5">OV2640 / TF 卡：停用</text>
+        <line class="rule-line" x1="412" y1="420" x2="628" y2="420"/>
+        <text class="muted" x="520" y="448" text-anchor="middle" font-size="11">连接器：3V3 · 5V · GND · 各 GPIO</text>
+        <text class="mono muted" x="520" y="472" text-anchor="middle" font-size="11">N16R8 · 16 MB Flash</text>
+
+        <!-- 屏幕 -->
+        <rect class="box" x="330" y="56" width="380" height="114" rx="14"/>
+        <text x="520" y="84" text-anchor="middle" font-size="14" font-weight="700">ST7789 · 240×240 方屏</text>
+        <text class="mono muted" x="520" y="108" text-anchor="middle" font-size="11">SCL 21 · SDA 47 · RST 45 · DC 40 · CS 41</text>
+        <text class="muted" x="520" y="130" text-anchor="middle" font-size="11">BLK → GPIO42，背光由固件控制</text>
+        <line class="wire spi" x1="520" y1="170" x2="520" y2="225"/>
+        <circle class="dot spi" cx="520" cy="170" r="3.2"/>
+        <circle class="dot spi" cx="520" cy="225" r="3.2"/>
+        <text class="mono muted" x="534" y="202" font-size="11">SPI2 · 20 MHz</text>
+
+        <!-- 按键 -->
+        <rect class="box" x="50" y="230" width="220" height="310" rx="14"/>
+        <text x="160" y="258" text-anchor="middle" font-size="13" font-weight="700">三个常开按键</text>
+        <text class="muted" x="160" y="278" text-anchor="middle" font-size="11">另一端统一接 GND</text>
+        <text class="muted" x="160" y="295" text-anchor="middle" font-size="10.5">中键就是板载 BOOT（GPIO0）</text>
+        <rect class="tag" x="68" y="306" width="184" height="48" rx="9"/>
+        <text x="160" y="335" text-anchor="middle" font-size="12.5">上键 → <tspan class="mono" font-size="12">GPIO38</tspan></text>
+        <rect class="tag" x="68" y="371" width="184" height="48" rx="9"/>
+        <text x="160" y="400" text-anchor="middle" font-size="12.5">中键 → <tspan class="mono" font-size="12">GPIO0</tspan></text>
+        <rect class="tag" x="68" y="436" width="184" height="48" rx="9"/>
+        <text x="160" y="465" text-anchor="middle" font-size="12.5">下键 → <tspan class="mono" font-size="12">GPIO39</tspan></text>
+        <line class="wire key" x1="252" y1="330" x2="390" y2="330"/>
+        <circle class="dot key" cx="252" cy="330" r="3.2"/>
+        <circle class="dot key" cx="390" cy="330" r="3.2"/>
+        <line class="wire key" x1="252" y1="395" x2="390" y2="395"/>
+        <circle class="dot key" cx="252" cy="395" r="3.2"/>
+        <circle class="dot key" cx="390" cy="395" r="3.2"/>
+        <line class="wire key" x1="252" y1="460" x2="390" y2="460"/>
+        <circle class="dot key" cx="252" cy="460" r="3.2"/>
+        <circle class="dot key" cx="390" cy="460" r="3.2"/>
+
+        <!-- 麦克风 -->
+        <rect class="box" x="740" y="170" width="250" height="130" rx="14"/>
+        <text x="865" y="198" text-anchor="middle" font-size="13" font-weight="700">INMP441 麦克风</text>
+        <text class="mono muted" x="865" y="222" text-anchor="middle" font-size="11">SCK 5 · WS 4 · SD 6</text>
+        <text class="mono muted" x="865" y="242" text-anchor="middle" font-size="11">L/R → GND</text>
+        <text class="muted" x="865" y="266" text-anchor="middle" font-size="10.5">只采左声道 · 3V3 供电</text>
+        <line class="wire audio" x1="740" y1="235" x2="650" y2="235"/>
+        <circle class="dot audio" cx="740" cy="235" r="3.2"/>
+        <circle class="dot audio" cx="650" cy="235" r="3.2"/>
+        <text class="mono muted" x="654" y="226" font-size="10.5">I²S 输入</text>
+
+        <!-- 功放 -->
+        <rect class="box" x="740" y="340" width="250" height="150" rx="14"/>
+        <text x="865" y="368" text-anchor="middle" font-size="13" font-weight="700">MAX98357A 功放</text>
+        <text class="mono muted" x="865" y="392" text-anchor="middle" font-size="11">BCLK 15 · LRC 16 · DIN 7</text>
+        <text class="mono muted" x="865" y="412" text-anchor="middle" font-size="11">SD → 3V3 · GAIN → GND</text>
+        <text class="muted" x="865" y="434" text-anchor="middle" font-size="10.5">VIN → 5V（或 3V3）</text>
+        <text class="muted" x="865" y="452" text-anchor="middle" font-size="10.5">喇叭接 SPK+ / SPK−</text>
+        <line class="wire audio" x1="740" y1="415" x2="650" y2="415"/>
+        <circle class="dot audio" cx="740" cy="415" r="3.2"/>
+        <circle class="dot audio" cx="650" cy="415" r="3.2"/>
+        <text class="mono muted" x="654" y="406" font-size="10.5">I²S 输出</text>
+
+        <!-- 双总线说明 -->
+        <text class="muted" x="715" y="316" font-size="10.5">两条独立 I²S 总线</text>
+        <text class="muted" x="715" y="332" font-size="10.5">（Simplex，不共用时钟）</text>
+
+        <!-- 停用说明 -->
+        <rect class="box disabled" x="345" y="600" width="350" height="80" rx="14"/>
+        <text x="520" y="628" text-anchor="middle" font-size="12.5" font-weight="700">OV2640 / TF 卡 / I²C 传感器</text>
+        <text class="muted" x="520" y="650" text-anchor="middle" font-size="10.5">本接线下不接（GPIO4–7、15、16、40 冲突）</text>
+        <text class="muted" x="520" y="668" text-anchor="middle" font-size="10.5">进度仍存 Flash，光照与温度使用模拟/预报</text>
+
+        <!-- 供电说明 -->
+        <text x="50" y="614" font-size="11" font-weight="700">供电与共地</text>
+        <text class="muted" x="50" y="634" font-size="11">屏幕与麦克风 3V3，功放 VIN 5V（或 3V3）；</text>
+        <text class="muted" x="50" y="652" font-size="11">所有模块 GND 连在一起。断电接线。</text>
+
+        <!-- 图例 -->
+        <text class="muted" x="740" y="610" font-size="10.5" letter-spacing=".08em">图例</text>
+        <line class="wire spi" x1="740" y1="626" x2="762" y2="626"/>
+        <text class="muted" x="770" y="630" font-size="10.5">屏幕 SPI</text>
+        <line class="wire key" x1="880" y1="626" x2="902" y2="626"/>
+        <text class="muted" x="910" y="630" font-size="10.5">按键</text>
+        <line class="wire audio" x1="740" y1="652" x2="762" y2="652"/>
+        <text class="muted" x="770" y="656" font-size="10.5">I²S 音频（双总线）</text>
+      </svg>
+    </div>
+    <figcaption>开发板居中，屏幕、麦克风和功放按小智 LCD 面包板接法分色。麦克风与功放走两条独立 I²S 总线；虚线框内是本次接线后不再使用的板载功能。</figcaption>
+  </figure>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>各模块引脚</h2>
+      <p>表中编号均为开发板 GPIO</p>
+    </div>
+    <p class="intro">按总线分组。屏幕、麦克风、功放和按键的另一端分别接到 3V3、5V 或 GND；所有模块的地线必须相连。</p>
+
+    <div class="cards">
+      <article class="card bus-spi">
+        <div class="card-head">
+          <span class="dot"></span>
+          <h3>ST7789 方屏</h3>
+          <span class="tag">SPI</span>
+        </div>
+        <p class="note">这块屏的 <b>SCL / SDA 是 SPI 时钟和数据</b>，不要当 I²C 接。背光改由 GPIO42 控制，不再直接接 3V3。</p>
+        <table>
+          <thead><tr><th>屏幕引脚</th><th>开发板</th></tr></thead>
+          <tbody>
+            <tr><td>SCL / SCK</td><td><span class="pin">21</span></td></tr>
+            <tr><td>SDA / MOSI</td><td><span class="pin">47</span></td></tr>
+            <tr><td>RES / RST</td><td><span class="pin">45</span></td></tr>
+            <tr><td>DC</td><td><span class="pin">40</span></td></tr>
+            <tr><td>CS</td><td><span class="pin">41</span></td></tr>
+            <tr><td>BLK</td><td><span class="pin">42</span></td></tr>
+            <tr><td>VCC / GND</td><td>3V3 / GND</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card bus-key">
+        <div class="card-head">
+          <span class="dot"></span>
+          <h3>三个外接按键</h3>
+          <span class="tag">输入</span>
+        </div>
+        <p class="note">常开按键，<b>按下为低电平</b>。中键就是板载 BOOT（GPIO0）；板载 RST 只负责复位，不参与游戏。</p>
+        <table>
+          <thead><tr><th>按键</th><th>开发板</th></tr></thead>
+          <tbody>
+            <tr><td>上键</td><td><span class="pin">38</span></td></tr>
+            <tr><td>中键</td><td><span class="pin">0</span></td></tr>
+            <tr><td>下键</td><td><span class="pin">39</span></td></tr>
+            <tr><td>按键另一端</td><td>GND</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card bus-audio">
+        <div class="card-head">
+          <span class="dot"></span>
+          <h3>INMP441 麦克风</h3>
+          <span class="tag">I²S 输入</span>
+        </div>
+        <p class="note">只采左声道，<b>L/R 接地</b>。麦克风独占一条 I²S 总线，不再与功放共用时钟。</p>
+        <table>
+          <thead><tr><th>模块引脚</th><th>开发板</th></tr></thead>
+          <tbody>
+            <tr><td>SCK</td><td><span class="pin">5</span></td></tr>
+            <tr><td>WS</td><td><span class="pin">4</span></td></tr>
+            <tr><td>SD</td><td><span class="pin">6</span></td></tr>
+            <tr><td>L/R</td><td>GND</td></tr>
+            <tr><td>VDD / GND</td><td>3V3 / GND</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card bus-audio">
+        <div class="card-head">
+          <span class="dot"></span>
+          <h3>MAX98357A 功放</h3>
+          <span class="tag">I²S 输出</span>
+        </div>
+        <p class="note"><b>SD / SD_MODE 接 3V3</b> 保持常开，GAIN 接地。VIN 接 5V 声音更响，接 3V3 也能工作。喇叭接 SPK+ / SPK−。</p>
+        <table>
+          <thead><tr><th>模块引脚</th><th>开发板</th></tr></thead>
+          <tbody>
+            <tr><td>BCLK</td><td><span class="pin">15</span></td></tr>
+            <tr><td>LRC</td><td><span class="pin">16</span></td></tr>
+            <tr><td>DIN</td><td><span class="pin">7</span></td></tr>
+            <tr><td>SD / SD_MODE</td><td>3V3</td></tr>
+            <tr><td>GAIN</td><td>GND</td></tr>
+            <tr><td>VIN</td><td>5V（或 3V3）</td></tr>
+            <tr><td>SPK+ / SPK−</td><td>扬声器</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>本次接线后停用的板载功能</h2>
+      <p>引脚冲突，固件已停用</p>
+    </div>
+    <div class="panel">
+      <div class="panel-grid">
+        <div>
+          <h3>OV2640 摄像头</h3>
+          <p>摄像头使用 <code>GPIO4–7</code>、<code>15</code>、<code>16</code>，与新的麦克风、功放引脚冲突，本接法不接。如果排线已经插上，请拔掉。固件不启动摄像头，光照改用模拟昼夜或鱼缸灯。</p>
+        </div>
+        <div>
+          <h3>TF 卡座</h3>
+          <p>1-bit SDMMC 的 <code>DAT0 → GPIO40</code> 与屏幕 DC 冲突，本接法不要插卡。进度仍保存在 Flash 的 24 KiB 私有 NVS，不影响养成。</p>
+        </div>
+        <div>
+          <h3>BH1750 / TMP117</h3>
+          <p>两个可选传感器原先挂在 <code>GPIO4/5</code>，现在被麦克风的 WS/SCK 占用，因此不再提供这条 I²C 总线。温度使用预报气温。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>存储、串口与开机</h2>
+    </div>
+    <div class="panel">
+      <div class="panel-grid">
+        <div>
+          <h3>进度保存</h3>
+          <p>进度使用启动器分配的 24 KiB 私有 NVS，正常运行约每分钟写一个检查点。<b>不需要 TF 卡</b>。</p>
+        </div>
+        <div>
+          <h3>串口与刷机</h3>
+          <p>安装启动器和查看启动日志，用板上标 <b>TTL</b> 的 USB-C 口。新接线不再占用 GPIO19/20，但刷机仍建议使用 TTL 口。</p>
+        </div>
+        <div>
+          <h3>开机注意</h3>
+          <p>上电时松开所有按键，尤其是板载 BOOT。如果只有背光亮，断电检查 <code>SCL → GPIO21</code>、<code>SDA → GPIO47</code>、<code>BLK → GPIO42</code> 是否连通。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>上电前检查</h2>
+      <p>逐项确认后再通电</p>
+    </div>
+    <div class="tool-grid">
+      <div class="panel">
+        <ul class="check">
+          <li><label for="chk-power"><input type="checkbox" id="chk-power"><span>全程断电，3V3、5V 与 GND 已接好</span></label></li>
+          <li><label for="chk-display"><input type="checkbox" id="chk-display"><span>屏幕 SCL→21、SDA→47、RST→45、DC→40、CS→41</span></label></li>
+          <li><label for="chk-backlight"><input type="checkbox" id="chk-backlight"><span>屏幕 BLK 接 GPIO42，不是直接接 3V3</span></label></li>
+          <li><label for="chk-buttons"><input type="checkbox" id="chk-buttons"><span>三个按键的另一端都接 GND</span></label></li>
+          <li><label for="chk-mic"><input type="checkbox" id="chk-mic"><span>麦克风 SCK→5、WS→4、SD→6，L/R 接地</span></label></li>
+          <li><label for="chk-amp"><input type="checkbox" id="chk-amp"><span>功放 BCLK→15、LRC→16、DIN→7，SD 接 3V3</span></label></li>
+          <li><label for="chk-boot"><input type="checkbox" id="chk-boot"><span>上电时松开 BOOT 和其他按键</span></label></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="cmd-block">
+          <div class="cmd-head">
+            <h4>构建与校验</h4>
+            <button class="copy-btn" type="button" data-copy="cmd-build" aria-label="复制构建与校验命令">复制</button>
+          </div>
+          <pre class="cmd" id="cmd-build">python scripts/build_board.py bread-compact-wifi-s3cam-st7789-240x240-4key
+python3 scripts/verify.py --board bread-compact-wifi-s3cam-st7789-240x240-4key</pre>
+        </div>
+
+        <div class="cmd-block">
+          <div class="cmd-head">
+            <h4>独立刷机</h4>
+            <p>会清空启动器和设置</p>
+            <button class="copy-btn" type="button" data-copy="cmd-flash" aria-label="复制独立刷机命令">复制</button>
+          </div>
+          <pre class="cmd" id="cmd-flash">python -m esptool --port PORT write-flash --erase-all 0x0 dist/&lt;板型&gt;/xiaoke-reef-band.bin</pre>
+        </div>
+
+        <p class="intro">通过启动器商店或「本地安装」安装会保留启动器、其他固件和设备设置。独立刷机前核对板型与串口，把 <code>PORT</code> 换成实际串口。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>引脚对照小智 AI 的 <code>bread-compact-wifi-lcd</code> 板型：显示屏 21/47/45/40/41 + 背光 42，INMP441 5/4/6，MAX98357A 15/16/7。资料来自仓库 <code>main/boards/bread-compact-wifi-s3cam-st7789-240x240-4key/README.zh-CN.md</code> 与同目录 <code>board.cpp</code>。固件 code 为 <code>xiaoke-reef-band</code>。</p>
+    <p>摄像头、TF 卡与可选 I²C 传感器因引脚冲突停用。接线前请再次核对板型 code 与模块丝印；屏幕、麦克风 3V3，功放 VIN 5V（或 3V3），所有 GND 共地。</p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input'));
+    var KEY = 'reef-wiring-checks';
+
+    try {
+      var saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+      boxes.forEach(function (box) {
+        if (saved[box.id]) box.checked = true;
+      });
+    } catch (e) {}
+
+    boxes.forEach(function (box) {
+      box.addEventListener('change', function () {
+        try {
+          var state = {};
+          boxes.forEach(function (b) { state[b.id] = b.checked; });
+          localStorage.setItem(KEY, JSON.stringify(state));
+        } catch (e) {}
+      });
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('data-copy'));
+        if (!target) return;
+        var text = target.innerText;
+        var done = function (label) {
+          var old = btn.textContent;
+          btn.textContent = label;
+          setTimeout(function () { btn.textContent = old; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            done('已复制');
+          }).catch(function () {
+            selectText(target);
+            done('已选中');
+          });
+        } else {
+          selectText(target);
+          done('已选中');
+        }
+      });
+    });
+
+    function selectText(el) {
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {}
+    }
+  })();
+</script>
